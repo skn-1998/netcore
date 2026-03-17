@@ -8,4 +8,20 @@
     <AssemblyName>Server</AssemblyName>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="Server.Tests/**" />
+    <EmbeddedResource Remove="Server.Tests/**" />
+    <None Remove="Server.Tests/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="3.7.415.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+  </ItemGroup>
+
 </Project>

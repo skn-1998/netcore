@@ -7,7 +7,8 @@ services:
     restart: unless-stopped
     environment:
       - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=http://localhost/api
+      - API_URL=http://api:8080/api       # SSR 用: Docker 内部ネットワーク直通
+      - NEXT_PUBLIC_API_URL=http://127.0.0.1/api  # ブラウザ用: IPv4 で確実に到達
     depends_on:
       - api
 
@@ -21,6 +22,13 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
       - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=appdb;Username=appuser;Password=${DB_PASSWORD:-apppass}
+      # AWS 認証情報（.env から注入）
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_REGION=${AWS_REGION:-ap-northeast-1}
+      # S3 設定（appsettings.json の S3 セクションに対応）
+      - S3__BucketName=${DIARY_S3_BUCKET_NAME}
+      - S3__Region=${AWS_REGION:-ap-northeast-1}
     depends_on:
       db:
         condition: service_healthy
